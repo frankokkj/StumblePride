@@ -803,19 +803,29 @@ app.get("/user/config", sendShared);
 app.post("/user/config", sendShared);
 app.get("/usersettings", UserController.getSettings);
 
-// Stub sicuri: il catch-all {ok:true} rompeva la deserializzazione Unity
-app.all(["/economy/offers/purchasedV2", "/economy/offers/purchasedV2/"], (req, res) => {
+
+// Stub sicuri: risposte compatibili con la deserializzazione Unity
+app.all([
+  "/economy/offers/purchased",
+  "/economy/offers/purchased/",
+  "/economy/offers/purchasedV2",
+  "/economy/offers/purchasedV2/"
+], (req, res) => {
   res.status(200).json({});
 });
+
 app.all("/rewarded-videos", (req, res) =>
   res.status(200).json({ RewardedVideos: [] })
 );
+
 app.all(["/rewards/pending", "/rewards/pending/"], (req, res) =>
   res.status(200).json({ Rewards: [], PendingRewards: [] })
 );
+
 app.all(["/cosmetic-sources-config", "/cosmetic-sources-config/"], (req, res) =>
   res.status(200).json([])
 );
+
 // Game parses List<SteamPurchasePrice> — catch-all {} throws and shows a blank Error popup.
 const emptySteamPrices = (req, res) => {
   console.log("[STEAM] prices stub", req.method, req.path);
