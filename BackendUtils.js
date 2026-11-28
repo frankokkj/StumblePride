@@ -187,7 +187,7 @@ const BackendUtils = {
 class Database {
   constructor() {
     this.mongoUri = MONGO_URI;
-    this.dbName = StumblePride;
+    this.dbName = "StumblePride";
     this.client = null;
     this.db = null;
     this.ready = false;
